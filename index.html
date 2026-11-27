@@ -1,1 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asesmen Bahasa Indonesia SMA</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 50px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+      padding: 28px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    header.app-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header.app-header .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    header.app-header h1 {
+      font-size: 1.75rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    header.app-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Form Identitas */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      margin: 18px 0;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Quiz Top Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    /* Question Area */
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .question-number {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.16rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .tf-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tf-btn {
+      padding: 18px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .tf-btn:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .tf-btn.selected-true {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+    }
+
+    .tf-btn.selected-false {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Navigation Grid */
+    .grid-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 8px;
+    }
+
+    .grid-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .grid-btn.answered {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Result Summary */
+    .score-hero {
+      text-align: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .score-circle .val {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .score-circle .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .email-status {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+
+    .email-status.sending {
+      background: var(--primary-light);
+      color: #1e3a8a;
+      border-color: #bfdbfe;
+    }
+
+    .email-status.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .email-status.error {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #fcd34d;
+    }
+
+    /* Review Filter & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .review-item.correct {
+      border-left-color: var(--success);
+    }
+
+    .review-item.wrong {
+      border-left-color: var(--danger);
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.no {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .explanation-box {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid,
+      .tf-options,
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      header.app-header h1 {
+        font-size: 1.42rem;
+      }
+    }
+
+    @media print {
+      .sticky-bar,
+      .filter-bar,
+      .result-actions,
+      #email-status-box {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="badge">ASESMEN INTERAKTIF SMA</div>
+      <h1>Bahasa Indonesia — Benar / Salah</h1>
+      <p>30 Pernyataan Evaluasi Materi Kelas X, XI, dan XII beserta Pembahasan</p>
+    </header>
+
+    <!-- LAYAR 1: IDENTITAS PESERTA -->
+    <section id="start-screen" class="card">
+      <h2>Identitas Peserta Didik</h2>
+      <p style="color: var(--muted); font-size: 0.93rem; margin-top: 4px;">
+        Lengkapi data berikut sebelum memulai asesmen. Hasil pengerjaan akan otomatis dikirimkan ke email guru.
+      </p>
+
+      <form id="identity-form">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="student-name">Nama Lengkap</label>
+            <input type="text" id="student-name" placeholder="Contoh: Raka Pratama" required />
+          </div>
+          <div class="form-group">
+            <label for="student-class">Kelas</label>
+            <input type="text" id="student-class" placeholder="Contoh: XII IPA 2 / XI-3" required />
+          </div>
+          <div class="form-group">
+            <label for="student-absen">Nomor Absen / NIS</label>
+            <input type="text" id="student-absen" placeholder="Contoh: 14" required />
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Petunjuk Pengerjaan:</strong>
+          <ul>
+            <li>Terdapat <strong>30 soal</strong> berbentuk pernyataan <strong>Benar</strong> atau <strong>Salah</strong>.</li>
+            <li>Anda dapat berpindah antarnomor menggunakan tombol navigasi di bawah soal.</li>
+            <li>Setelah menekan <strong>Selesai &amp; Kirim Jawaban</strong>, nilai, kunci jawaban, dan pembahasan lengkap akan langsung ditampilkan sekaligus dikirim ke email guru.</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          Mulai Asesmen Sekarang
+        </button>
+      </form>
+    </section>
+
+    <!-- LAYAR 2: PENGERJAAN SOAL -->
+    <section id="quiz-screen" class="hidden">
+      <div class="sticky-bar">
+        <div class="bar-meta">
+          <span id="meta-student" style="font-weight: 700;"></span>
+          <span>Terjawab: <strong id="meta-progress">0 / 30</strong></span>
+          <span>Waktu: <strong id="meta-timer">00:00</strong></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="q-topic" class="topic-tag"></div>
+        <div id="q-number" class="question-number"></div>
+        <div id="q-text" class="question-text"></div>
+
+        <div class="tf-options">
+          <button type="button" id="btn-true" class="tf-btn" onclick="selectAnswer(true)">
+            &#10004; BENAR
+          </button>
+          <button type="button" id="btn-false" class="tf-btn" onclick="selectAnswer(false)">
+            &#10008; SALAH
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">
+            &larr; Sebelumnya
+          </button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+              Selanjutnya &rarr;
+            </button>
+            <button type="button" id="btn-submit" class="btn btn-success" onclick="confirmSubmit()">
+              Selesai &amp; Kirim Jawaban
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-title">Navigasi Nomor Soal (Biru muda = sudah dijawab)</div>
+        <div id="question-grid" class="question-grid"></div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: HASIL & PEMBAHASAN -->
+    <section id="result-screen" class="hidden">
+      <div class="card">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span id="final-score" class="val">0</span>
+            <span class="sub">SKOR AKHIR</span>
+          </div>
+          <h2 id="final-predicate"></h2>
+          <p id="final-student-info" style="color: var(--muted); margin-top: 4px;"></p>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div id="stat-correct" class="num" style="color: var(--success);">0</div>
+              <div class="lbl">Jawaban Benar</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-wrong" class="num" style="color: var(--danger);">0</div>
+              <div class="lbl">Jawaban Salah</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-duration" class="num" style="color: var(--primary);">00:00</div>
+              <div class="lbl">Durasi Pengerjaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="email-status-box" class="email-status sending">
+          Mengirim hasil asesmen ke email guru...
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-resend" class="btn btn-primary hidden" onclick="sendResultToEmail()">
+            Kirim Ulang ke Email Guru
+          </button>
+          <a id="btn-mailto" class="btn btn-outline hidden" href="#">
+            Kirim Cadangan via Aplikasi Email
+          </a>
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" class="btn btn-outline" onclick="restartQuiz()">
+            Kerjakan Ulang
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">Kunci Jawaban dan Pembahasan (30 Soal)</h3>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" onclick="renderReview('all', this)">Semua (30)</button>
+          <button type="button" class="filter-btn" onclick="renderReview('correct', this)">Benar</button>
+          <button type="button" class="filter-btn" onclick="renderReview('wrong', this)">Salah</button>
+        </div>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PENGATURAN EMAIL GURU (WAJIB DIGANTI DENGAN EMAIL AKTIF ANDA)
+    // =========================================================================
+    const EMAIL_GURU = "GANTI_DENGAN_EMAIL_ANDA@gmail.com";
+
+    // =========================================================================
+    // BANK 30 SOAL BAHASA INDONESIA SMA (BENAR / SALAH + PEMBAHASAN)
+    // =========================================================================
+    const soalList = [
+      {
+        id: 1,
+        materi: "Teks Laporan Hasil Observasi",
+        pernyataan: "Struktur teks Laporan Hasil Observasi terdiri atas pernyataan umum (klasifikasi), deskripsi bagian, dan deskripsi manfaat.",
+        kunci: true,
+        penjelasan: "Teks Laporan Hasil Observasi menyajikan informasi faktual dengan susunan pernyataan umum/klasifikasi objek, perincian bagian-bagian objek (deskripsi bagian), serta manfaat atau simpulan (deskripsi manfaat)."
+      },
+      {
+        id: 2,
+        materi: "Teks Anekdot",
+        pernyataan: "Tujuan utama teks anekdot adalah semata-mata untuk menghibur pembaca tanpa mengandung unsur kritik sosial.",
+        kunci: false,
+        penjelasan: "Berbeda dengan humor biasa, teks anekdot bertujuan menyampaikan kritik atau sindiran secara halus terhadap tokoh, layanan publik, atau fenomena sosial melalui kisah yang menggelitik."
+      },
+      {
+        id: 3,
+        materi: "Teks Hikayat",
+        pernyataan: "Salah satu karakteristik utama teks hikayat adalah bersifat istanasentris dan anonim.",
+        kunci: true,
+        penjelasan: "Hikayat sebagai karya prosa lama Melayu umumnya berlatar lingkungan kerajaan (istanasentris), mengandung kemustahilan, dan tidak diketahui nama pengarangnya (anonim)."
+      },
+      {
+        id: 4,
+        materi: "Teks Negosiasi",
+        pernyataan: "Kesepakatan dalam teks negosiasi harus menguntungkan salah satu pihak saja agar proses tawar-menawar cepat selesai.",
+        kunci: false,
+        penjelasan: "Negosiasi yang baik mengutamakan kesepakatan bersama yang saling menguntungkan kedua belah pihak (win-win solution) tanpa unsur paksaan."
+      },
+      {
+        id: 5,
+        materi: "Teks Biografi",
+        pernyataan: "Teks biografi ditulis langsung oleh tokoh yang bersangkutan untuk menceritakan kisah hidupnya sendiri.",
+        kunci: false,
+        penjelasan: "Kisah hidup yang ditulis oleh tokoh itu sendiri disebut autobiografi. Teks biografi ditulis oleh orang lain berdasarkan data faktual mengenai perjalanan dan keteladanan hidup seorang tokoh."
+      },
+      {
+        id: 6,
+        materi: "Puisi & Majas",
+        pernyataan: "Larik puisi 'Angin malam berbisik lembut di telingaku' menggunakan majas personifikasi.",
+        kunci: true,
+        penjelasan: "Majas personifikasi melekatkan sifat atau perilaku manusia ('berbisik lembut') pada benda mati atau unsur alam ('angin malam')."
+      },
+      {
+        id: 7,
+        materi: "Teks Prosedur",
+        pernyataan: "Teks prosedur umumnya banyak menggunakan kalimat imperatif (perintah) dan konjungsi temporal.",
+        kunci: true,
+        penjelasan: "Karena menjelaskan tahapan kerja secara berurutan, teks prosedur dominan memakai kata kerja perintah (misalnya: tuangkan, aduk) dan kata hubung urutan waktu (misalnya: kemudian, selanjutnya)."
+      },
+      {
+        id: 8,
+        materi: "Teks Eksplanasi",
+        pernyataan: "Teks eksplanasi bertujuan memengaruhi pembaca agar mengikuti pendapat pribadi penulis.",
+        kunci: false,
+        penjelasan: "Teks eksplanasi menjelaskan proses terjadinya fenomena alam, sosial, atau budaya berdasarkan hubungan sebab-akibat secara ilmiah, bukan untuk membujuk pembaca (itu fungsi teks persuasi)."
+      },
+      {
+        id: 9,
+        materi: "Teks Ceramah",
+        pernyataan: "Penggunaan kata ganti orang pertama tunggal seperti 'saya' dan sapaan kepada pendengar seperti 'hadirin' merupakan ciri kebahasaan teks ceramah.",
+        kunci: true,
+        penjelasan: "Ceramah disampaikan secara langsung di hadapan pendengar, sehingga lazim memakai pronomina orang pertama (saya/kami) dan kata sapaan orang kedua jamak (hadirin, Bapak/Ibu, saudara sekalian)."
+      },
+      {
+        id: 10,
+        materi: "Cerita Pendek (Unsur Pembangun)",
+        pernyataan: "Latar belakang pendidikan pengarang dan kondisi sosial masyarakat saat karya ditulis termasuk unsur intrinsik cerpen.",
+        kunci: false,
+        penjelasan: "Latar belakang pengarang dan kondisi sosial budaya termasuk unsur ekstrinsik. Unsur intrinsik adalah unsur yang membangun karya dari dalam, seperti tema, alur, tokoh, latar, sudut pandang, dan amanat."
+      },
+      {
+        id: 11,
+        materi: "Cerita Pendek (Sudut Pandang)",
+        pernyataan: "Jika pencerita menggunakan kata ganti 'aku' dan menjadi pusat seluruh peristiwa cerita, sudut pandang yang digunakan adalah orang pertama pelaku utama.",
+        kunci: true,
+        penjelasan: "Penggunaan pronomina 'aku' menandakan sudut pandang orang pertama. Apabila tokoh 'aku' menjadi pusat konflik dan alur utama, posisinya disebut pelaku utama."
+      },
+      {
+        id: 12,
+        materi: "Teks Proposal",
+        pernyataan: "Proposal kegiatan disusun setelah sebuah acara selesai dilaksanakan sebagai bentuk pertanggungjawaban penggunaan dana.",
+        kunci: false,
+        penjelasan: "Proposal merupakan rancangan kegiatan tertulis yang dibuat sebelum acara berlangsung untuk memperoleh persetujuan atau bantuan dana. Dokumen setelah acara selesai disebut Laporan Pertanggungjawaban (LPJ)."
+      },
+      {
+        id: 13,
+        materi: "Karya Ilmiah",
+        pernyataan: "Bahasa dalam karya ilmiah harus bersifat denotatif, objektif, dan mengikuti kaidah bahasa baku.",
+        kunci: true,
+        penjelasan: "Karya ilmiah menghindari makna kiasan (konotatif) agar tidak menimbulkan tafsir ganda, serta menyajikan temuan secara objektif menggunakan ragam bahasa baku."
+      },
+      {
+        id: 14,
+        materi: "Karya Ilmiah (Daftar Pustaka)",
+        pernyataan: "Penulisan nama pengarang 'Ahmad Fuadi' dalam daftar pustaka yang benar adalah 'Ahmad, Fuadi.'.",
+        kunci: false,
+        penjelasan: "Dalam kaidah daftar pustaka, nama akhir diletakkan di depan diikuti tanda koma lalu nama depan. Penulisan yang tepat adalah 'Fuadi, Ahmad.'."
+      },
+      {
+        id: 15,
+        materi: "Teks Resensi",
+        pernyataan: "Teks resensi hanya boleh memaparkan keunggulan karya dan dilarang mencantumkan kekurangannya.",
+        kunci: false,
+        penjelasan: "Resensi yang objektif harus menimbang kelebihan sekaligus kelemahan buku, film, atau karya lain agar pembaca memperoleh gambaran penilaian yang berimbang."
+      },
+      {
+        id: 16,
+        materi: "Teks Drama",
+        pernyataan: "Kramagung dalam naskah drama adalah petunjuk laku atau tindakan tokoh yang tidak diucapkan sebagai dialog.",
+        kunci: true,
+        penjelasan: "Kramagung biasanya ditulis dalam tanda kurung atau cetak miring untuk mengarahkan gerak, ekspresi, dan suasana panggung, sedangkan tuturan lisan tokoh disebut wawancang."
+      },
+      {
+        id: 17,
+        materi: "Surat Lamaran Pekerjaan",
+        pernyataan: "Dalam penulisan alamat surat lamaran pekerjaan, kata 'Kepada' tidak perlu digunakan di depan singkatan 'Yth.' karena bersifat mubazir.",
+        kunci: true,
+        penjelasan: "Singkatan 'Yth.' (Yang terhormat) sudah menandai pihak tujuan surat, sehingga penambahan 'Kepada' sebelumnya tidak efektif (pleonasme). Cukup tulis 'Yth. Kepala Bagian Personalia ...'."
+      },
+      {
+        id: 18,
+        materi: "Surat Lamaran Pekerjaan",
+        pernyataan: "Penulisan tempat dan tanggal surat yang tepat sesuai kaidah adalah 'Surabaya, 17 Agustus 2026.' dengan tanda titik di akhir.",
+        kunci: false,
+        penjelasan: "Tempat dan tanggal surat bukan merupakan kalimat utuh, sehingga tidak diakhiri tanda titik. Penulisan yang benar adalah 'Surabaya, 17 Agustus 2026'."
+      },
+      {
+        id: 19,
+        materi: "Teks Cerita Sejarah",
+        pernyataan: "Bagian orientasi dalam teks cerita sejarah berfungsi memperkenalkan latar waktu, tempat, dan tokoh-tokoh cerita.",
+        kunci: true,
+        penjelasan: "Orientasi merupakan tahap pembuka yang menggambarkan situasi awal, setting sejarah, serta pengenalan tokoh sebelum memasuki rangkaian peristiwa dan konflik."
+      },
+      {
+        id: 20,
+        materi: "Teks Editorial",
+        pernyataan: "Teks editorial memuat pandangan resmi redaksi media massa terhadap isu aktual, fenomenal, dan kontroversial.",
+        kunci: true,
+        penjelasan: "Teks editorial (tajuk rencana) merepresentasikan sikap lembaga media terhadap persoalan hangat yang menjadi perhatian publik, didukung data dan argumentasi."
+      },
+      {
+        id: 21,
+        materi: "Teks Editorial (Fakta & Opini)",
+        pernyataan: "Kalimat 'Pemerintah sebaiknya segera membenahi transportasi umum agar kemacetan berkurang' merupakan kalimat fakta.",
+        kunci: false,
+        penjelasan: "Kata 'sebaiknya' menandakan saran atau penilaian subjektif yang belum tentu terjadi, sehingga kalimat tersebut tergolong opini, bukan fakta."
+      },
+      {
+        id: 22,
+        materi: "Novel (Nilai Kehidupan)",
+        pernyataan: "Nilai dalam novel yang berkaitan dengan etika, budi pekerti, serta ajaran baik dan buruk disebut nilai moral.",
+        kunci: true,
+        penjelasan: "Nilai moral berfokus pada akhlak dan perbuatan baik-buruk tokoh, berbeda dengan nilai sosial (hubungan antarmasyarakat) atau nilai estetika (keindahan bahasa dan cerita)."
+      },
+      {
+        id: 23,
+        materi: "Artikel Opini",
+        pernyataan: "Artikel opini di surat kabar hanya boleh ditulis oleh wartawan tetap media massa tersebut.",
+        kunci: false,
+        penjelasan: "Artikel opini bersifat terbuka; siapa pun—baik akademisi, praktisi, pengamat, maupun masyarakat umum—dapat mengirimkannya selama didukung argumen dan data yang jelas."
+      },
+      {
+        id: 24,
+        materi: "Kritik Sastra & Esai",
+        pernyataan: "Kritik sastra menilai karya secara objektif berdasarkan data teks dan teori, sedangkan esai membahas suatu hal secara lebih subjektif sesuai sudut pandang penulis.",
+        kunci: true,
+        penjelasan: "Kritik sastra bertumpu pada analisis objektif terhadap kelebihan dan kekurangan karya disertai sinopsis, sementara esai lebih menonjolkan refleksi dan gagasan pribadi penulis secara luwes."
+      },
+      {
+        id: 25,
+        materi: "EYD V (Kata Depan & Awalan)",
+        pernyataan: "Penulisan 'di rumah' dan 'dimakan' pada kalimat 'Nasi goreng itu dimakan di rumah' sudah sesuai dengan kaidah EYD V.",
+        kunci: true,
+        penjelasan: "'Di' sebagai kata depan penunjuk tempat ditulis terpisah ('di rumah'), sedangkan 'di-' sebagai awalan kata kerja pasif ditulis serangkai ('dimakan')."
+      },
+      {
+        id: 26,
+        materi: "EYD V (Kata Baku)",
+        pernyataan: "Kata 'apotik', 'praktek', dan 'resiko' merupakan bentuk kata baku dalam Kamus Besar Bahasa Indonesia (KBBI).",
+        kunci: false,
+        penjelasan: "Ketiga kata tersebut tidak baku. Bentuk baku yang tercatat di KBBI adalah 'apotek', 'praktik', dan 'risiko'."
+      },
+      {
+        id: 27,
+        materi: "EYD V (Huruf Kapital)",
+        pernyataan: "Huruf pertama unsur nama geografi yang dipakai sebagai nama jenis, seperti 'jeruk bali' dan 'gula jawa', harus ditulis dengan huruf kapital.",
+        kunci: false,
+        penjelasan: "Sesuai EYD V, nama geografi yang sudah menjadi nama jenis ditulis dengan huruf kecil, seperti jeruk bali, gula jawa, dan kacang bogor."
+      },
+      {
+        id: 28,
+        materi: "Kalimat Efektif",
+        pernyataan: "Kalimat 'Para siswa-siswa diharapkan segera berkumpul di aula sekolah' merupakan contoh kalimat efektif.",
+        kunci: false,
+        penjelasan: "Kalimat tersebut tidak hemat (pleonasme) karena 'para' dan bentuk ulang 'siswa-siswa' sama-sama bermakna jamak. Perbaikannya: 'Para siswa diharapkan...' atau 'Siswa-siswa diharapkan...'."
+      },
+      {
+        id: 29,
+        materi: "Kaidah Kebahasaan (Konjungsi)",
+        pernyataan: "Kata 'karena', 'sebab', dan 'oleh karena itu' termasuk konjungsi kausalitas (sebab-akibat).",
+        kunci: true,
+        penjelasan: "Konjungsi kausalitas menghubungkan dua klausa atau kalimat yang memiliki relasi penyebab dan akibat."
+      },
+      {
+        id: 30,
+        materi: "Struktur Paragraf",
+        pernyataan: "Paragraf deduktif adalah paragraf yang gagasan utamanya terletak di bagian akhir paragraf.",
+        kunci: false,
+        penjelasan: "Paragraf dengan gagasan utama di awal disebut paragraf deduktif. Jika gagasan utamanya berada di akhir paragraf, disebut paragraf induktif."
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let student = { name: "", kelas: "", absen: "" };
+    let currentIndex = 0;
+    let userAnswers = new Array(soalList.length).fill(null);
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let lastResultPayload = null;
+
+    // =========================================================================
+    // MULAI ASESMEN
+    // =========================================================================
+    document.getElementById("identity-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      student.name = document.getElementById("student-name").value.trim();
+      student.kelas = document.getElementById("student-class").value.trim();
+      student.absen = document.getElementById("student-absen").value.trim();
+
+      if (!student.name || !student.kelas || !student.absen) return;
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("meta-student").textContent = `${student.name} (${student.kelas})`;
+
+      buildNavigationGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function startTimer() {
+      secondsElapsed = 0;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("meta-timer").textContent = formatDuration(secondsElapsed);
+      }, 1000);
+    }
+
+    function formatDuration(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // =========================================================================
+    // RENDER SOAL & NAVIGASI
+    // =========================================================================
+    function buildNavigationGrid() {
+      const grid = document.getElementById("question-grid");
+      grid.innerHTML = "";
+      soalList.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "grid-btn";
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => renderQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(index) {
+      currentIndex = index;
+      const soal = soalList[index];
+
+      document.getElementById("q-topic").textContent = soal.materi;
+      document.getElementById("q-number").textContent = `Soal ${index + 1} dari ${soalList.length}`;
+      document.getElementById("q-text").textContent = soal.pernyataan;
+
+      const btnTrue = document.getElementById("btn-true");
+      const btnFalse = document.getElementById("btn-false");
+      btnTrue.className = "tf-btn";
+      btnFalse.className = "tf-btn";
+
+      if (userAnswers[index] === true) btnTrue.classList.add("selected-true");
+      if (userAnswers[index] === false) btnFalse.classList.add("selected-false");
+
+      document.getElementById("btn-prev").disabled = index === 0;
+      document.getElementById("btn-next").classList.toggle("hidden", index === soalList.length - 1);
+
+      updateProgressAndGrid();
+    }
+
+    function selectAnswer(value) {
+      userAnswers[currentIndex] = value;
+      renderQuestion(currentIndex);
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < soalList.length - 1) renderQuestion(currentIndex + 1);
+    }
+
+    function updateProgressAndGrid() {
+      const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+      document.getElementById("meta-progress").textContent = `${answeredCount} / ${soalList.length}`;
+      document.getElementById("progress-fill").style.width = `${(answeredCount / soalList.length) * 100}%`;
+
+      soalList.forEach((_, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        btn.classList.remove("current", "answered");
+        if (idx === currentIndex) {
+          btn.classList.add("current");
+        } else if (userAnswers[idx] !== null) {
+          btn.classList.add("answered");
+        }
+      });
+    }
+
+    // =========================================================================
+    // SELESAI, HITUNG SKOR, DAN KIRIM EMAIL
+    // =========================================================================
+    function confirmSubmit() {
+      const unanswered = [];
+      userAnswers.forEach((ans, idx) => {
+        if (ans === null) unanswered.push(idx + 1);
+      });
+
+      let msg = "Yakin ingin mengakhiri asesmen dan mengirim hasil ke email guru?";
+      if (unanswered.length > 0) {
+        msg = `Masih ada ${unanswered.length} soal belum dijawab (nomor: ${unanswered.join(", ")}). Tetap kirim jawaban sekarang?`;
+      }
+
+      if (confirm(msg)) {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+
+      let correctCount = 0;
+      const wrongNumbers = [];
+      const detailString = [];
+
+      soalList.forEach((soal, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === soal.kunci;
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongNumbers.push(soal.id);
+        }
+        const labelAns = ans === true ? "B" : ans === false ? "S" : "-";
+        detailString.push(`${soal.id}:${labelAns}(${isCorrect ? "OK" : "X"})`);
+      });
+
+      const wrongCount = soalList.length - correctCount;
+      const score = Math.round((correctCount / soalList.length) * 100);
+      const durationStr = formatDuration(secondsElapsed);
+      const predicate = getPredicate(score);
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("final-score").textContent = score;
+      document.getElementById("final-predicate").textContent = predicate;
+      document.getElementById("final-student-info").textContent =
+        `${student.name} • Kelas ${student.kelas} • Absen ${student.absen}`;
+      document.getElementById("stat-correct").textContent = correctCount;
+      document.getElementById("stat-wrong").textContent = wrongCount;
+      document.getElementById("stat-duration").textContent = durationStr;
+
+      // Siapkan data pengiriman email
+      lastResultPayload = {
+        _subject: `Hasil Asesmen Bahasa Indonesia SMA - ${student.name} (${student.kelas})`,
+        _template: "table",
+        _captcha: "false",
+        Nama_Siswa: student.name,
+        Kelas: student.kelas,
+        Nomor_Absen: student.absen,
+        Skor_Akhir: `${score} / 100 (${predicate})`,
+        Jumlah_Benar: `${correctCount} dari ${soalList.length} soal`,
+        Jumlah_Salah: `${wrongCount} dari ${soalList.length} soal`,
+        Durasi_Pengerjaan: durationStr,
+        Waktu_Pengiriman: new Date().toLocaleString("id-ID"),
+        Nomor_Soal_Salah: wrongNumbers.length ? wrongNumbers.join(", ") : "Tidak ada (Semua Benar)",
+        Rincian_Jawaban: detailString.join(" | ")
+      };
+
+      setupMailtoFallback();
+      renderReview("all");
+      sendResultToEmail();
+    }
+
+    function getPredicate(score) {
+      if (score >= 90) return "Sangat Baik (A)";
+      if (score >= 80) return "Baik (B)";
+      if (score >= 70) return "Cukup (C)";
+      return "Perlu Pendalaman Materi (D)";
+    }
+
+    async function sendResultToEmail() {
+      const box = document.getElementById("email-status-box");
+      const btnResend = document.getElementById("btn-resend");
+      const btnMailto = document.getElementById("btn-mailto");
+
+      btnResend.classList.add("hidden");
+
+      if (!EMAIL_GURU || EMAIL_GURU.includes("GANTI_DENGAN_EMAIL_ANDA")) {
+        box.className = "email-status error";
+        box.innerHTML =
+          "<strong>Email guru belum diatur.</strong> Ubah variabel <code>EMAIL_GURU</code> pada file <code>index.html</code> di GitHub agar hasil otomatis terkirim.";
+        return;
+      }
+
+      box.className = "email-status sending";
+      box.textContent = "Sedang mengirim hasil asesmen ke email guru...";
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL_GURU)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(lastResultPayload)
+        });
+
+        const data = await response.json();
+        if (response.ok && (data.success === "true" || data.success === true)) {
+          box.className = "email-status success";
+          box.innerHTML =
+            "<strong>Berhasil terkirim!</strong> Rekap nilai dan rincian jawaban Anda sudah dikirim otomatis ke email guru.";
+          btnMailto.classList.add("hidden");
+        } else {
+          throw new Error(data.message || "Gagal mengirim email.");
+        }
+      } catch (err) {
+        box.className = "email-status error";
+        box.innerHTML =
+          "<strong>Pengiriman otomatis belum berhasil.</strong> Pastikan halaman dibuka lewat tautan GitHub Pages (bukan file lokal) dan aktivasi FormSubmit sudah diklik, atau gunakan tombol kirim ulang / cadangan di bawah.";
+        btnResend.classList.remove("hidden");
+        btnMailto.classList.remove("hidden");
+      }
+    }
+
+    function setupMailtoFallback() {
+      const btnMailto = document.getElementById("btn-mailto");
+      const subject = encodeURIComponent(lastResultPayload._subject);
+      const bodyLines = [
+        `Nama Siswa: ${lastResultPayload.Nama_Siswa}`,
+        `Kelas: ${lastResultPayload.Kelas}`,
+        `Nomor Absen: ${lastResultPayload.Nomor_Absen}`,
+        `Skor Akhir: ${lastResultPayload.Skor_Akhir}`,
+        `Benar / Salah: ${lastResultPayload.Jumlah_Benar} | ${lastResultPayload.Jumlah_Salah}`,
+        `Durasi: ${lastResultPayload.Durasi_Pengerjaan}`,
+        `Nomor Salah: ${lastResultPayload.Nomor_Soal_Salah}`,
+        `Rincian: ${lastResultPayload.Rincian_Jawaban}`
+      ].join("\n");
+      btnMailto.href = `mailto:${EMAIL_GURU}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    }
+
+    // =========================================================================
+    // RENDER PEMBAHASAN 30 SOAL
+    // =========================================================================
+    function renderReview(filter, clickedBtn) {
+      if (clickedBtn) {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        clickedBtn.classList.add("active");
+      }
+
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+
+      soalList.forEach((soal, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === soal.kunci;
+
+        if (filter === "correct" && !isCorrect) return;
+        if (filter === "wrong" && isCorrect) return;
+
+        const ansText = ans === true ? "Benar" : ans === false ? "Salah" : "Tidak Dijawab";
+        const keyText = soal.kunci ? "Benar" : "Salah";
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+        div.innerHTML = `
+          <div class="review-head">
+            <strong>Soal ${soal.id} — ${escapeHtml(soal.materi)}</strong>
+            <span class="status-pill ${isCorrect ? "ok" : "no"}">
+              ${isCorrect ? "Jawaban Tepat" : "Kurang Tepat"}
+            </span>
+          </div>
+          <p style="font-weight: 600;">${escapeHtml(soal.pernyataan)}</p>
+          <div class="review-answers">
+            <span>Jawaban Anda: <strong>${ansText}</strong></span>
+            <span>Kunci Jawaban: <strong>${keyText}</strong></span>
+          </div>
+          <div class="explanation-box">
+            <strong>Pembahasan:</strong> ${escapeHtml(soal.penjelasan)}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      if (!container.innerHTML) {
+        container.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 16px;">Tidak ada soal pada kategori filter ini.</p>`;
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function restartQuiz() {
+      if (!confirm("Mulai ulang asesmen dari awal? Jawaban sebelumnya akan dihapus.")) return;
+      userAnswers = new Array(soalList.length).fill(null);
+      currentIndex = 0;
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("start-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
